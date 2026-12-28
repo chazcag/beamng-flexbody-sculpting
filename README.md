@@ -25,7 +25,7 @@ The target function is where the shape lives: store a direction or rest offset p
 
 ## Using the example as a starting point
 
-The demo vehicle is deliberately plain: a passive rectangular box body with a glass sphere resting on top. The sphere slowly stretches into an ellipsoid and back, and collapses into the body when hidden. To adapt it:
+The demo vehicle is a rectangular box body with a glass sphere resting on top. The sphere slowly stretches into an ellipsoid and back, and collapses into the body when hidden. To adapt it:
 
 - Replace `computeTargetLocal` in `cageServo.lua` with your shape, and `updateDrive` with the vehicle state that drives it.
 - Regenerate or replace the cage and mesh with `tools/generate_example.py`, keeping the rest pose close to the visible spawn shape.
