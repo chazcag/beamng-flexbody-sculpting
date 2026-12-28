@@ -44,7 +44,7 @@ vehicles/flexbody_sculpt_demo/
   sculpt_demo_orb_contact.dae    sphere flexbody for the contact cage
   main.materials.json            body, glass, and contact-cage materials
   default.pc, contact.pc
-  info.json, info_contact.json
+  info.json, info_default.json, info_contact.json
   input_actions.json
   inputmaps/keyboard.json
   lua/controller/cageServo.lua   the 2,000 Hz servo and the example targets

@@ -1,0 +1,5 @@
+{
+  "Configuration": "Visual Cage (non-colliding)",
+  "Description": "Default configuration: the sculpted sphere is driven by a non-colliding 42-node cage.",
+  "Config Type": "Factory"
+}

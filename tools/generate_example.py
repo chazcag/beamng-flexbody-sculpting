@@ -264,8 +264,8 @@ def body_part():
         {"nodeWeight": 30.0},
         ["c0", 0.0, 0.0, 0.0],  # reference node at the vehicle origin
         ["cf", 0.0, -0.9, zm],
-        ["cb", 0.0, 0.9, zm],
-        ["cl", 0.7, 0.0, zm],
+        ["cb", 0.0, 0.9, 0.0],  # back ref node, level with c0
+        ["cl", 0.7, 0.0, 0.0],  # left ref node, level with c0
         ["cr", -0.7, 0.0, zm],
         ["top", 0.0, 0.0, zt],
         ["bot", 0.0, 0.0, zb],
@@ -325,7 +325,7 @@ def body_part():
         ],
         "refNodes": [
             ["ref:", "back:", "left:", "up:", "leftCorner:", "rightCorner:"],
-            ["c0", "cb", "cl", "top", "k_fl_u", "k_fr_u"],
+            ["c0", "cb", "cl", "top", "k_flu", "k_fru"],
         ],
         "cameraChase": {"distance": 7.0, "distanceMin": 3.0, "offset": {"x": 0, "y": 0, "z": 1.0}, "fov": 65},
         "cameraExternal": {"distance": 7.0, "distanceMin": 3.0, "offset": {"x": 0, "y": 0, "z": 0.8}, "fov": 65},

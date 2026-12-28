@@ -94,6 +94,12 @@ def main():
     body_nodes = node_props(body["nodes"])
     check(body_nodes["c0"][1] == [0.0, 0.0, 0.0], "reference node c0 is at the vehicle origin")
     check(body["refNodes"][1][0] == "c0", "refNodes ref is c0")
+    rn = body["refNodes"][1]
+    check(all(n in body_nodes for n in rn), "every refNodes entry names an existing body node", [n for n in rn if n not in body_nodes])
+    ref, back, left, up = (body_nodes[n][1] for n in rn[:4])
+    check(back[0] == ref[0] and back[2] == ref[2] and back[1] > ref[1], "back ref node is directly behind ref (same X and Z)", (ref, back))
+    check(left[1] == ref[1] and left[2] == ref[2] and left[0] > ref[0], "left ref node is directly left of ref (same Y and Z)", (ref, left))
+    check(up[0] == ref[0] and up[1] == ref[1] and up[2] > ref[2], "up ref node is directly above ref (same X and Y)", (ref, up))
     check(body["flexbodies"][1] == ["sculpt_demo_body", ["sculpt_demo_body"]], "body mesh bound to the body group")
 
     mats = load("main.materials.json")
@@ -163,6 +169,18 @@ def main():
     for pc, part in (("default.pc", "sculpt_demo_cage_visual"), ("contact.pc", "sculpt_demo_cage_contact")):
         d = load(pc)
         check(d["parts"].get("sculpt_demo_cage") == part, "%s selects %s" % (pc, part))
+    print("info files")
+    info = load("info.json")
+    check("configs" not in info, "info.json has no configs object (per-config data lives in info_<config>.json)")
+    for pc in ("default", "contact"):
+        fn = "info_%s.json" % pc
+        exists = os.path.isfile(os.path.join(V, fn))
+        check(exists, "%s exists" % fn)
+        if exists:
+            ci = load(fn)
+            check(isinstance(ci.get("Configuration"), str) and ci["Configuration"], "%s has a Configuration name" % fn)
+    check(info.get("default_pc") == "default" and os.path.isfile(os.path.join(V, "default.pc")), "default_pc names an existing configuration")
+
     actions = load("input_actions.json")
     binds = load(os.path.join("inputmaps", "keyboard.json"))["bindings"]
     check(all(b["action"] in actions for b in binds), "keyboard bindings refer to defined actions")
