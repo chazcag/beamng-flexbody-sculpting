@@ -1,0 +1,33 @@
+{
+  "sculpt_demo": {
+    "information": {
+      "authors": "",
+      "name": "Flexbody Sculpt Demo",
+      "value": 1000
+    },
+    "slotType": "main",
+    "slots": [
+      [
+        "type",
+        "default",
+        "description"
+      ],
+      [
+        "sculpt_demo_body",
+        "sculpt_demo_body",
+        "Body",
+        {
+          "coreSlot": true
+        }
+      ]
+    ],
+    "controller": [
+      [
+        "fileName"
+      ],
+      [
+        "sculptHost"
+      ]
+    ]
+  }
+}

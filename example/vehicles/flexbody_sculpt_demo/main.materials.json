@@ -1,0 +1,88 @@
+{
+  "sculpt_demo_body_mat": {
+    "name": "sculpt_demo_body_mat",
+    "mapTo": "sculpt_demo_body_mat",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.55,
+          0.57,
+          0.6,
+          1.0
+        ],
+        "roughnessFactor": 0.35,
+        "metallicFactor": 0.6,
+        "clearCoatFactor": 0.3,
+        "clearCoatRoughnessFactor": 0.02
+      },
+      {},
+      {},
+      {}
+    ],
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5
+  },
+  "sculpt_demo_orb_glass": {
+    "name": "sculpt_demo_orb_glass",
+    "mapTo": "sculpt_demo_orb_glass",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.85,
+          0.94,
+          1.0,
+          0.22
+        ],
+        "roughnessFactor": 0.02,
+        "metallicFactor": 0.15,
+        "clearCoatFactor": 1.0,
+        "clearCoatRoughnessFactor": 0.02,
+        "opacityFactor": 0.22
+      },
+      {},
+      {},
+      {}
+    ],
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "castShadows": false,
+    "doubleSided": false,
+    "dynamicCubemap": true
+  },
+  "sculpt_demo_orb_contact_mat": {
+    "name": "sculpt_demo_orb_contact_mat",
+    "mapTo": "sculpt_demo_orb_contact_mat",
+    "class": "Material",
+    "Stages": [
+      {
+        "baseColorFactor": [
+          0.95,
+          0.75,
+          0.35,
+          0.55
+        ],
+        "roughnessFactor": 0.25,
+        "metallicFactor": 0.2,
+        "clearCoatFactor": 0.5,
+        "clearCoatRoughnessFactor": 0.02,
+        "opacityFactor": 0.55
+      },
+      {},
+      {},
+      {}
+    ],
+    "materialTag0": "beamng",
+    "materialTag1": "vehicle",
+    "version": 1.5,
+    "translucent": true,
+    "translucentBlendOp": "LerpAlpha",
+    "castShadows": false,
+    "doubleSided": false
+  }
+}

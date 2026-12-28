@@ -1,0 +1,12 @@
+{
+  "bindings": [
+    {
+      "control": "j",
+      "action": "sculpt_toggle"
+    },
+    {
+      "control": "l",
+      "action": "sculpt_cycle_mode"
+    }
+  ]
+}

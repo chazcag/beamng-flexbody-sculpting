@@ -1,0 +1,5 @@
+{
+  "Name": "Flexbody Sculpt Demo (Contact Cage)",
+  "Configuration": "Contact Cage (colliding nodes)",
+  "Description": "Same demo with colliding cage nodes and NONCOLLIDABLE cage triangles."
+}

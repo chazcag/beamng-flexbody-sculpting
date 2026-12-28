@@ -1,0 +1,11 @@
+{
+  "Name": "Flexbody Sculpt Demo",
+  "Type": "Prop",
+  "Body Style": "Prop",
+  "Description": "Example vehicle for real-time physics-driven mesh sculpting: a 42-node auxiliary cage driven by a 2,000 Hz Lua force servo morphs a sphere flexbody. J collapses the shape into the body, L cycles the morph mode.",
+  "default_pc": "default",
+  "configs": {
+    "default": "Visual Cage (non-colliding)",
+    "contact": "Contact Cage (colliding nodes)"
+  }
+}

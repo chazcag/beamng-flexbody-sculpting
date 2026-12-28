@@ -1,0 +1,9 @@
+{
+  "format": 2,
+  "model": "flexbody_sculpt_demo",
+  "mainPartName": "sculpt_demo",
+  "parts": {
+    "sculpt_demo_body": "sculpt_demo_body",
+    "sculpt_demo_cage": "sculpt_demo_cage_visual"
+  }
+}

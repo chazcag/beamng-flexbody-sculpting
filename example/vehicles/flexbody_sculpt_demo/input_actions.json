@@ -1,0 +1,20 @@
+{
+  "sculpt_toggle": {
+    "cat": "vehicle",
+    "order": 1,
+    "ctx": "vlua",
+    "onDown": "local c = controller.getController('cageServo'); if c then c.toggleEnabled() end",
+    "title": "Sculpt Demo: Show / Collapse Shape",
+    "desc": "Collapse the sculpted sphere into the body, or show it again",
+    "isBasic": true
+  },
+  "sculpt_cycle_mode": {
+    "cat": "vehicle",
+    "order": 2,
+    "ctx": "vlua",
+    "onDown": "local c = controller.getController('cageServo'); if c then c.cycleMode() end",
+    "title": "Sculpt Demo: Cycle Morph Mode",
+    "desc": "Cycle automatic demo, speed-driven, and manual morph",
+    "isBasic": true
+  }
+}
