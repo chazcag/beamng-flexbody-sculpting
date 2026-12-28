@@ -8,8 +8,7 @@
 - Removed statements that the demo had not been checked in game or still needed in-game verification, from `README.md`, `example/README.md`, `tests/README.md`, and `tests/test_cage_servo.lua`. Kept the notes about what the offline mock does not reproduce.
 - Updated `tests/check_structure.py` so the closed-surface check welds vertices by position, and added checks that the body mesh is the sharp rectangular box.
 
-
-## 2026-12-28 — Vehicle Selector crash and refNodes fixes (local, not pushed)
+## 2026-12-28 — Vehicle Selector crash and refNodes fixes
 
 - Removed the `configs` object from `example/vehicles/flexbody_sculpt_demo/info.json`. Its entries were plain strings, and the game's vehicle loader (`lua/ge/extensions/core/vehicles.lua`, `getModel`) treats them as tables, which caused a fatal Lua error when opening the Vehicle Selector.
 - Added `example/vehicles/flexbody_sculpt_demo/info_default.json` with the default configuration name, following the per-configuration `info_<config>.json` pattern used by the working UFO mod. `info_contact.json` was already present.
