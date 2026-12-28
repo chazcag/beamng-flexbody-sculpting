@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 — Sharp box body and documentation updates
+
+- Replaced the demo host body's rounded visual mesh with a rectangular box that has flat faces and sharp edges. The box is 2.20 m wide, 3.00 m long, and 1.10 m tall (x ±1.10, y ±1.50, z 0.05 to 1.15). The top stays at z = 1.15, so the sphere and cage remain aligned with it, and the collapsed knot stays inside the body.
+- Updated `tools/generate_example.py` to build that box, with separate vertices and face normals on each side so the edges are not smoothed.
+- Updated `README.md`: "The idea in one paragraph" is now "The idea", and the demo body is described as a rectangular box.
+- Removed statements that the demo had not been checked in game or still needed in-game verification, from `README.md`, `example/README.md`, `tests/README.md`, and `tests/test_cage_servo.lua`. Kept the notes about what the offline mock does not reproduce.
+- Updated `tests/check_structure.py` so the closed-surface check welds vertices by position, and added checks that the body mesh is the sharp rectangular box.
+
+
 ## 2026-12-28 — Vehicle Selector crash and refNodes fixes (local, not pushed)
 
 - Removed the `configs` object from `example/vehicles/flexbody_sculpt_demo/info.json`. Its entries were plain strings, and the game's vehicle loader (`lua/ge/extensions/core/vehicles.lua`, `getModel`) treats them as tables, which caused a fatal Lua error when opening the Vehicle Selector.

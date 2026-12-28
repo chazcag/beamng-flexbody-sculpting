@@ -7,7 +7,7 @@
 --
 -- The mock integrates the cage nodes with a spring-damper beam solver and
 -- gravity. It does not reproduce BeamNG collision, flexbody skinning, or
--- rendering, so in-game checks are still required.
+-- rendering.
 
 local harness = assert(os.getenv("BEAMNG_HARNESS"), "Set BEAMNG_HARNESS to the directory containing vlua.lua")
 package.path = harness .. "/?.lua;" .. package.path

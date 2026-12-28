@@ -34,4 +34,4 @@ Covered:
 
 ## Limits
 
-The mock does not reproduce BeamNG collision, contacts, flexbody skinning, materials, or rendering. The demo has not been run in the game. In-game checks still needed: spawn without a snap, visual smoothness, collapsed shape hidden inside the body, and, for the contact cage, resting on terrain, being hit, and collapsing without snagging on the body.
+The mock does not reproduce BeamNG collision, contacts, flexbody skinning, materials, or rendering.

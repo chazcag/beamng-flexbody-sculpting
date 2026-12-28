@@ -59,9 +59,3 @@ vehicles/flexbody_sculpt_demo/
 - **Targets.** A sphere stretched along the forward/back axis and thinned across it, blended with a smoothstep of the morph. When hidden, targets blend to a knot of radius 0.05 m at the body centre, z = 0.60.
 - **Exclusion.** `sculptHost` skips cage nodes, found through `cageServo.isCageNode`, when it sums structural mass and centre of mass.
 - **Contact reaction.** For the contact cage only, the controller sums the servo forces on the cage, removes gravity compensation, and applies the opposite, scaled by how far the shape is shown, to the host node `top`, clamped to ±280 N per axis.
-
-## Not yet verified in game
-
-- Spawning, the look of the morph, and flexbody skinning.
-- Collision behaviour of the contact cage.
-- Whether the default key bindings conflict with anything you use.

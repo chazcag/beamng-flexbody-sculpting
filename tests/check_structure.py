@@ -61,6 +61,19 @@ def dae(name):
     return verts, tris, mats, nodes, geo.get("name"), images
 
 
+def weld_by_position(verts, tris):
+    """Merge vertices that share a position, so a sharp-edged mesh whose faces
+    do not share vertex indices is still checked as one closed surface."""
+    remap, welded, index = {}, [], {}
+    for i, v in enumerate(verts):
+        key = tuple(round(c, 5) for c in v)
+        if key not in index:
+            index[key] = len(welded)
+            welded.append(v)
+        remap[i] = index[key]
+    return welded, [tuple(remap[i] for i in t) for t in tris]
+
+
 def outward_and_closed(verts, tris, centre):
     bad = 0
     for a, b, c in tris:
@@ -154,11 +167,28 @@ def main():
                                 ("sculpt_demo_orb_contact.dae", (0, 0, 1.9), "sculpt_demo_orb_contact")):
         verts, tris, dmats, nodes, gname, images = dae(fname)
         check(gname == mesh and mesh in nodes, "%s geometry and node are named %s" % (fname, mesh))
-        bad, open_edges, dup = outward_and_closed(verts, tris, centre)
+        bad, _, _ = outward_and_closed(verts, tris, centre)
+        welded, welded_tris = weld_by_position(verts, tris)
+        _, open_edges, dup = outward_and_closed(welded, welded_tris, centre)
         check(bad == 0, "%s triangles face outward" % fname, bad)
-        check(open_edges == 0 and dup == 0, "%s is closed and consistently oriented" % fname, (open_edges, dup))
+        check(open_edges == 0 and dup == 0, "%s is closed and consistently oriented" % fname, "open=%s dup=%s" % (open_edges, dup))
         check(all(m in mats for m in dmats), "%s materials exist in main.materials.json" % fname, dmats)
         check(not images, "%s references no texture images" % fname)
+        if mesh == "sculpt_demo_body":
+            xs = [v[0] for v in verts]
+            ys = [v[1] for v in verts]
+            zs = [v[2] for v in verts]
+            check(abs(min(xs) + 1.10) < 1e-4 and abs(max(xs) - 1.10) < 1e-4, "body mesh is 2.20 m wide", (min(xs), max(xs)))
+            check(abs(min(ys) + 1.50) < 1e-4 and abs(max(ys) - 1.50) < 1e-4, "body mesh is 3.00 m long", (min(ys), max(ys)))
+            check(abs(min(zs) - 0.05) < 1e-4 and abs(max(zs) - 1.15) < 1e-4, "body mesh runs from z 0.05 to the top at z 1.15", (min(zs), max(zs)))
+            unique = {tuple(round(c, 5) for c in v) for v in verts}
+            corners = {(x, y, z) for x in (-1.1, 1.1) for y in (-1.5, 1.5) for z in (0.05, 1.15)}
+            check(unique == corners, "body mesh is a rectangular box: every vertex is one of the 8 sharp corners", sorted(unique))
+            on_face = all(
+                abs(abs(v[0]) - 1.10) < 1e-4 or abs(abs(v[1]) - 1.50) < 1e-4 or abs(v[2] - 1.15) < 1e-4 or abs(v[2] - 0.05) < 1e-4
+                for v in verts
+            )
+            check(on_face, "body mesh vertices lie on the flat faces of the box")
         if mesh != "sculpt_demo_body":
             radii = [math.dist(v, (0.0, 0.0, 1.9)) for v in verts]
             check(max(abs(r - 0.75) for r in radii) < 1e-4, "%s matches the rest cage sphere" % fname)

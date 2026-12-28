@@ -4,7 +4,7 @@
 Pure standard library. Deterministic: running it again rewrites the same files.
 
 Outputs, under example/vehicles/flexbody_sculpt_demo/:
-  sculpt_demo_body.dae            opaque host body (rounded box)
+  sculpt_demo_body.dae            opaque host body (rectangular box, sharp edges)
   sculpt_demo_orb.dae             sculpted sphere flexbody, non-colliding cage
   sculpt_demo_orb_contact.dae     same sphere, contact cage material
   sculpt_demo.jbeam               main part and slots
@@ -23,8 +23,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "example", "vehicles", "flexbody_sculpt_demo"))
 
 # ---------------------------------------------------------------- geometry
-# Host body: rounded box, half extents and corner radius.
-BODY_HX, BODY_HY, BODY_HZ, BODY_R = 1.10, 1.50, 0.55, 0.25
+# Host body: rectangular box with flat faces and sharp edges, half extents.
+# Full size 2.20 x 3.00 x 1.10 m. The top stays at BODY_TOP so the sphere rests on it.
+BODY_HX, BODY_HY, BODY_HZ = 1.10, 1.50, 0.55
 BODY_CZ = 0.60                       # body centre height
 BODY_TOP = BODY_CZ + BODY_HZ         # 1.15
 
@@ -37,85 +38,28 @@ CAGE_SPRING, CAGE_DAMP = 5.0, 1.25
 TETHER_SPRING, TETHER_DAMP = 0.25, 0.08
 
 
-def rounded_box_point(d):
-    """Map a unit direction to the surface of the rounded box (centred at origin)."""
-    dx, dy, dz = d
-    hx, hy, hz, r = BODY_HX, BODY_HY, BODY_HZ, BODY_R
-    # Ray from centre along d to the box shrunk by r, then offset by r along the
-    # direction from the inner box to the hit point.
-    ix, iy, iz = hx - r, hy - r, hz - r
-    ts = []
-    for comp, half in ((dx, ix), (dy, iy), (dz, iz)):
-        if abs(comp) > 1e-12:
-            ts.append(half / abs(comp))
-    t = min(ts)
-    px, py, pz = dx * t, dy * t, dz * t
-    # clamp to inner box (ray hit is on the inner box surface by construction)
-    qx = max(-ix, min(ix, px))
-    qy = max(-iy, min(iy, py))
-    qz = max(-iz, min(iz, pz))
-    # point on outer surface: move from inner point toward the ray direction until
-    # distance r from the inner box. Use the direction from q to p extended.
-    vx, vy, vz = px - qx, py - qy, pz - qz
-    vl = math.sqrt(vx * vx + vy * vy + vz * vz)
-    if vl < 1e-9:
-        # inside a face region: offset along the face normal
-        ax = max(range(3), key=lambda i: abs((px, py, pz)[i]) / (ix, iy, iz)[i])
-        n = [0.0, 0.0, 0.0]
-        n[ax] = math.copysign(1.0, (px, py, pz)[ax])
-        return (qx + r * n[0], qy + r * n[1], qz + r * n[2])
-    return (qx + r * vx / vl, qy + r * vy / vl, qz + r * vz / vl)
-
-
-def cube_sphere(n):
-    """Points of a cube-sphere: n x n grid per cube face, mapped to directions."""
-    faces = []
-    for axis in range(3):
-        for sign in (1, -1):
-            faces.append((axis, sign))
-    pts = {}
-    grids = []
-    for axis, sign in faces:
-        grid = []
-        for i in range(n):
-            row = []
-            for j in range(n):
-                u = -1.0 + 2.0 * i / (n - 1)
-                v = -1.0 + 2.0 * j / (n - 1)
-                c = [0.0, 0.0, 0.0]
-                c[axis] = float(sign)
-                c[(axis + 1) % 3] = u
-                c[(axis + 2) % 3] = v
-                l = math.sqrt(sum(x * x for x in c))
-                d = tuple(x / l for x in c)
-                key = tuple(round(x, 6) for x in d)
-                if key not in pts:
-                    pts[key] = d
-                row.append(key)
-            grid.append(row)
-        grids.append(((axis, sign), grid))
-    return pts, grids
-
-
-def build_body_mesh(n=9):
-    pts, grids = cube_sphere(n)
-    keys = sorted(pts)
-    index = {k: i for i, k in enumerate(keys)}
-    verts, norms = [], []
-    for k in keys:
-        p = rounded_box_point(pts[k])
-        verts.append((p[0], p[1], p[2] + BODY_CZ))
-        norms.append(pts[k])
-    tris = []
-    for (axis, sign), grid in grids:
-        for i in range(n - 1):
-            for j in range(n - 1):
-                a = index[grid[i][j]]
-                b = index[grid[i + 1][j]]
-                c = index[grid[i + 1][j + 1]]
-                d = index[grid[i][j + 1]]
-                tris.append((a, b, c))
-                tris.append((a, c, d))
+def build_body_mesh():
+    """Axis-aligned box. Each face has its own four vertices and a face normal,
+    so the edges stay sharp instead of being smoothed across faces."""
+    hx, hy = BODY_HX, BODY_HY
+    zb, zt = BODY_CZ - BODY_HZ, BODY_TOP
+    faces = [
+        # normal, four corners in an order that fix_winding will orient outward
+        ((0.0, 0.0, 1.0), [(-hx, -hy, zt), (hx, -hy, zt), (hx, hy, zt), (-hx, hy, zt)]),    # top
+        ((0.0, 0.0, -1.0), [(-hx, -hy, zb), (-hx, hy, zb), (hx, hy, zb), (hx, -hy, zb)]),  # bottom
+        ((0.0, -1.0, 0.0), [(-hx, -hy, zb), (hx, -hy, zb), (hx, -hy, zt), (-hx, -hy, zt)]),  # front
+        ((0.0, 1.0, 0.0), [(-hx, hy, zb), (-hx, hy, zt), (hx, hy, zt), (hx, hy, zb)]),      # back
+        ((1.0, 0.0, 0.0), [(hx, -hy, zb), (hx, hy, zb), (hx, hy, zt), (hx, -hy, zt)]),      # left
+        ((-1.0, 0.0, 0.0), [(-hx, -hy, zb), (-hx, -hy, zt), (-hx, hy, zt), (-hx, hy, zb)]),  # right
+    ]
+    verts, norms, tris = [], [], []
+    for normal, corners in faces:
+        base = len(verts)
+        for c in corners:
+            verts.append(c)
+            norms.append(normal)
+        tris.append((base, base + 1, base + 2))
+        tris.append((base, base + 2, base + 3))
     tris = fix_winding(verts, tris, (0.0, 0.0, BODY_CZ))
     return verts, norms, tris
 
