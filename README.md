@@ -38,4 +38,4 @@ The example has been checked offline only. It has **not** been spawned or tuned 
 
 ## License
 
-No license has been chosen yet.
+This project is licensed under the [GNU General Public License v2.0](LICENSE).

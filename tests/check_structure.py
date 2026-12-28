@@ -178,7 +178,7 @@ def main():
                         continue
                     target = os.path.normpath(os.path.join(dp, link.split("#")[0]))
                     check(os.path.exists(target), "link %s in %s resolves" % (link, os.path.relpath(path, ROOT)))
-    check(not os.path.exists(os.path.join(ROOT, "LICENSE")), "no license file added")
+    check(os.path.isfile(os.path.join(ROOT, "LICENSE")), "license file exists")
     bad_refs = []
     for dp, _, fs in os.walk(ROOT):
         for f in fs:

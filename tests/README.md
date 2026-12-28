@@ -11,7 +11,7 @@ python3 tools/generate_example.py   # regenerates the example; output should not
 
 ## `check_structure.py`
 
-Standard-library Python. Checks the demo's JBeam (node counts, groups, collision flags, flexbody bindings, tethers, dangling beams, triangle type and winding), the DAE meshes (names, outward winding, closed surfaces, material names, no textures, sphere matches the rest cage), configurations, input bindings, relative links in the Markdown files, and that no license file was added.
+Standard-library Python. Checks the demo's JBeam (node counts, groups, collision flags, flexbody bindings, tethers, dangling beams, triangle type and winding), the DAE meshes (names, outward winding, closed surfaces, material names, no textures, sphere matches the rest cage), configurations, input bindings, relative links in the Markdown files, and that the license file exists.
 
 ## `test_cage_servo.lua`
 

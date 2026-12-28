@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 — License
+
+- Licensed the project under the GNU General Public License v2.0.
+
 ## 2026-12-28 — Initial release
 
 - Added `README.md`, and copied the guides into `docs/`:
